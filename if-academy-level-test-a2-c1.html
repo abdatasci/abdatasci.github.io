@@ -1,41 +1,481 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2768.2">
-  <style type="text/css">
-    body {background-color: #faf8f1}
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.8px Georgia; color: #faf8f1; -webkit-text-stroke: #faf8f1}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 7.9px 'Helvetica Neue'; color: #8895ae; -webkit-text-stroke: #8895ae}
-    p.p4 {margin: 0.0px 0.0px 24.0px 0.0px; font: 12.0px 'Helvetica Neue'; color: #3a3f46; -webkit-text-stroke: #3a3f46}
-    p.p5 {margin: 0.0px 0.0px 0.0px 0.0px; font: 7.8px 'Helvetica Neue'; color: #5b606d; -webkit-text-stroke: #5b606d}
-    p.p6 {margin: 0.0px 0.0px 0.0px 0.0px; font: 10.6px 'Helvetica Neue'; color: #202229; -webkit-text-stroke: #202229}
-    p.p7 {margin: 0.0px 0.0px 0.0px 0.0px; font: 10.6px '.SF NS'; color: #ffffff; -webkit-text-stroke: #ffffff}
-    p.p8 {margin: 0.0px 0.0px 0.0px 0.0px; font: 8.8px 'Helvetica Neue'; color: #5b606d; -webkit-text-stroke: #5b606d}
-    span.s1 {font-kerning: none; background-color: #0e172e}
-    span.s2 {font-kerning: none; color: #cfaa4a; background-color: #0e172e; -webkit-text-stroke: 0px #cfaa4a}
-    span.s3 {font-kerning: none}
-    span.s4 {font-kerning: none; color: #a98024; -webkit-text-stroke: 0px #a98024}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Level Test A2–C1 — Intellect First Academy</title>
+<style>
+  :root{
+    --navy:#101F3D;
+    --navy-soft:#1B3059;
+    --gold:#B8912F;
+    --gold-lt:#D9B75C;
+    --paper:#FBF9F4;
+    --rule:#DCD5C6;
+    --ink:#2A2E36;
+    --muted:#6E7480;
+    --correct:#2E6B4F;
+    --wrong:#9B3B34;
+    --serif: Georgia, 'Times New Roman', serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55}
+
+  .masthead{background:var(--navy);color:var(--paper);padding:20px 22px;border-bottom:3px solid var(--gold)}
+  .masthead-inner{max-width:740px;margin:0 auto}
+  .mark{font-family:var(--serif);font-weight:700;font-size:1.15rem}
+  .mark span{color:var(--gold-lt)}
+  .masthead-sub{font-size:.66rem;text-transform:uppercase;letter-spacing:.16em;color:#9AA6BC;margin-top:3px}
+
+  main{max-width:740px;margin:0 auto;padding:32px 22px 56px}
+
+  .ruler{margin:0 0 28px}
+  .ruler-track{position:relative;height:32px;background:#fff;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);display:flex}
+  .ruler-band{flex:1;position:relative;z-index:2;border-right:1px solid var(--rule);display:flex;align-items:center;justify-content:center;font-size:.62rem;letter-spacing:.12em;color:var(--muted);font-weight:700}
+  .ruler-band:last-child{border-right:none}
+  .ruler-band.lit{background:var(--navy);color:var(--gold-lt)}
+  .ruler-fill{position:absolute;left:0;top:0;bottom:0;z-index:1;background:var(--gold);opacity:.15;width:0;transition:width .4s ease}
+  .ruler-caption{display:flex;justify-content:space-between;margin-top:7px;font-size:.68rem;color:var(--muted)}
+
+  .screen{display:none}
+  .screen.on{display:block}
+
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,5.5vw,2.6rem);line-height:1.15;color:var(--navy);margin-bottom:14px}
+  h1 em{color:var(--gold)}
+  .lede{font-size:1rem;color:#4A5058;max-width:52ch;margin-bottom:24px}
+
+  dl.facts{border-top:1px solid var(--rule);margin-bottom:26px}
+  .fact{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:.88rem}
+  .fact dt{flex:0 0 112px;font-size:.65rem;text-transform:uppercase;letter-spacing:.13em;color:var(--muted);font-weight:700;padding-top:3px}
+
+  .btn{font-family:var(--sans);font-size:.88rem;font-weight:600;background:var(--navy);color:#fff;border:1px solid var(--navy);padding:13px 28px;cursor:pointer;display:inline-block;text-decoration:none;text-align:center}
+  .btn:hover{background:var(--navy-soft)}
+  .btn:disabled{opacity:.32;cursor:not-allowed}
+  .btn.ghost{background:transparent;color:var(--navy)}
+  .btn:focus-visible,.opt:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+  .field{margin-bottom:20px;max-width:360px}
+  .field label{display:block;font-size:.65rem;text-transform:uppercase;letter-spacing:.13em;color:var(--muted);font-weight:700;margin-bottom:6px}
+  .field input{width:100%;padding:12px 13px;font-family:var(--sans);font-size:.95rem;border:1px solid var(--rule);background:#fff;color:var(--ink)}
+
+  .qmeta{display:flex;justify-content:space-between;align-items:center;font-size:.65rem;text-transform:uppercase;letter-spacing:.13em;color:var(--muted);font-weight:700;margin-bottom:12px}
+  .clock{font-family:var(--mono);font-size:.92rem;letter-spacing:0;color:var(--navy);background:#fff;border:1px solid var(--rule);padding:4px 10px}
+  .clock.warn{color:#fff;background:var(--gold);border-color:var(--gold)}
+  .clock.crit{color:#fff;background:var(--wrong);border-color:var(--wrong)}
+
+  .qtext{font-family:var(--serif);font-size:clamp(1.2rem,4vw,1.55rem);line-height:1.4;color:var(--navy);margin-bottom:22px}
+  .qtext b{font-weight:400;color:var(--gold);border-bottom:2px solid var(--gold);padding:0 .4em}
+  .opts{margin-bottom:24px}
+  .opt{width:100%;text-align:left;font-family:var(--sans);font-size:.96rem;background:#fff;border:1px solid var(--rule);padding:14px 16px;cursor:pointer;color:var(--ink);display:flex;gap:13px;align-items:center;margin-bottom:9px}
+  .opt:hover{border-color:var(--navy)}
+  .opt .key{font-size:.68rem;font-weight:700;color:var(--muted);border:1px solid var(--rule);width:23px;height:23px;display:flex;align-items:center;justify-content:center;flex:0 0 23px}
+  .opt.picked{border-color:var(--navy);box-shadow:inset 3px 0 0 var(--gold)}
+  .opt.picked .key{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .navrow .btn{margin-right:10px}
+  .skipnote{font-size:.75rem;color:var(--muted);margin-top:14px}
+
+  .verdict{background:var(--navy);color:#fff;padding:28px 26px;margin-bottom:26px;border-left:5px solid var(--gold)}
+  .verdict .eyebrow{font-size:.65rem;text-transform:uppercase;letter-spacing:.16em;color:#9AA6BC;font-weight:700;margin-bottom:8px}
+  .verdict .lvl{font-family:var(--serif);font-weight:700;font-size:clamp(2.8rem,13vw,4.4rem);line-height:1;color:var(--gold-lt)}
+  .verdict .lvlname{font-family:var(--serif);font-style:italic;font-size:1.3rem;margin-top:4px}
+  .verdict p{margin-top:14px;color:#C9D2E2;font-size:.93rem;max-width:50ch}
+  .verdict .tally{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.18);font-size:.8rem;color:#9AA6BC}
+
+  h2{font-family:var(--serif);font-weight:700;font-size:1.25rem;color:var(--navy);margin:30px 0 12px}
+
+  .band{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule);font-size:.88rem}
+  .band .bl{flex:0 0 38px;font-weight:700;color:var(--navy)}
+  .band .bbar{flex:1;height:6px;background:#EDE8DC;position:relative}
+  .band .bbar i{position:absolute;left:0;top:0;bottom:0;background:var(--gold)}
+  .band .bn{flex:0 0 50px;text-align:right;color:var(--muted);font-size:.78rem}
+
+  .rec{border:1px solid var(--rule);background:#fff;padding:20px}
+  .rec .rl{font-size:.65rem;text-transform:uppercase;letter-spacing:.13em;color:var(--gold);font-weight:700;margin-bottom:7px}
+  .rec .rn{font-family:var(--serif);font-size:1.25rem;color:var(--navy);margin-bottom:5px}
+  .rec p{font-size:.9rem;color:#4A5058}
+
+  .rv{border-bottom:1px solid var(--rule);padding:12px 0;font-size:.88rem}
+  .rv .rvq{margin-bottom:4px}
+  .rv .rva{font-size:.82rem}
+  .rv .ok{color:var(--correct);font-weight:700}
+  .rv .no{color:var(--wrong);font-weight:700}
+  details{margin-top:14px}
+  details summary{cursor:pointer;font-size:.78rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--navy);padding:10px 0}
+
+  .cta{margin-top:28px}
+  .cta .btn{margin:0 10px 10px 0}
+
+  footer{border-top:1px solid var(--rule);padding:20px 22px;font-size:.73rem;color:var(--muted)}
+  footer div{max-width:740px;margin:0 auto}
+
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  @media (max-width:520px){
+    .fact{display:block}
+    .fact dt{margin-bottom:2px}
+    .verdict{padding:24px 18px}
+  }
+</style>
 </head>
 <body>
-<p class="p1"><span class="s1"><b>Intellect First </b></span><span class="s2"><b>Academy</b><b></b></span></p>
-<p class="p2"><span class="s1">KOSTANAY · ENGLISH LEVEL TEST A2–C1</span></p>
-<h1 style="margin: 0.0px 0.0px 14.0px 0.0px; font: 31.2px Georgia; color: #0e172e; -webkit-text-stroke: #0e172e"><span class="s3">Find your English level in </span><span class="s4"><i>fifteen minutes</i><i></i></span></h1>
-<p class="p4"><span class="s3">Forty questions across four levels, from everyday elementary grammar to advanced idioms. The clock starts when you do and stops at fifteen minutes — whatever you have answered by then is what gets scored. Answer honestly; guessing only puts you in the wrong class.</span></p>
-<p class="p5"><span class="s3"><b>QUESTIONS</b></span></p>
-<p class="p6"><span class="s3">40, ten at each level, getting harder as you go</span></p>
-<p class="p5"><span class="s3"><b>TIME LIMIT</b></span></p>
-<p class="p6"><span class="s3">15 minutes, counted down on screen</span></p>
-<p class="p5"><span class="s3"><b>RANGE</b></span></p>
-<p class="p6"><span class="s3">A2 Elementary to C1 Advanced</span></p>
-<p class="p5"><span class="s3"><b>RESULT</b></span></p>
-<p class="p6"><span class="s3">Your level, a breakdown by band, and the course that fits</span></p>
-<p class="p5"><span class="s3"><b>YOUR NAME</b></span></p>
-<p class="p7"><span class="s1">Start the test</span></p>
-<p class="p8"><span class="s3">Intellect First Academy · Kostanay, Kazakhstan — This test places you for a first lesson. Your teacher confirms the level in class.</span></p>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="mark">Intellect First <span>Academy</span></div>
+    <div class="masthead-sub">Kostanay &middot; English Level Test A2&ndash;C1</div>
+  </div>
+</header>
+
+<main>
+
+  <div class="ruler" id="ruler" style="display:none">
+    <div class="ruler-track">
+      <div class="ruler-fill" id="rulerFill"></div>
+      <div class="ruler-band" data-b="A2">A2</div>
+      <div class="ruler-band" data-b="B1">B1</div>
+      <div class="ruler-band" data-b="B2">B2</div>
+      <div class="ruler-band" data-b="C1">C1</div>
+    </div>
+    <div class="ruler-caption"><span id="capLeft">Elementary</span><span id="capRight">Advanced</span></div>
+  </div>
+
+  <section class="screen on" id="scStart">
+    <h1>Find your English level in <em>fifteen minutes</em></h1>
+    <p class="lede">Forty questions across four levels, from everyday elementary grammar to advanced idiom. The clock starts when you do and stops at fifteen minutes — whatever you have answered by then is what gets scored. Answer honestly; guessing only puts you in the wrong class.</p>
+    <dl class="facts">
+      <div class="fact"><dt>Questions</dt><dd>40, ten at each level, getting harder as you go</dd></div>
+      <div class="fact"><dt>Time limit</dt><dd>15 minutes, counted down on screen</dd></div>
+      <div class="fact"><dt>Range</dt><dd>A2 Elementary to C1 Advanced</dd></div>
+      <div class="fact"><dt>Result</dt><dd>Your level, a breakdown by band, and the course that fits</dd></div>
+    </dl>
+    <div class="field">
+      <label for="nm">Your name</label>
+      <input id="nm" type="text" placeholder="So we can label your result" autocomplete="name">
+    </div>
+    <button class="btn" id="begin">Start the test</button>
+  </section>
+
+  <section class="screen" id="scQ">
+    <div class="qmeta">
+      <span id="qCount">Question 1 of 40</span>
+      <span class="clock" id="clock">15:00</span>
+    </div>
+    <p class="qtext" id="qText"></p>
+    <div class="opts" id="qOpts"></div>
+    <div class="navrow">
+      <button class="btn" id="next" disabled>Next</button>
+      <button class="btn ghost" id="back">Back</button>
+    </div>
+    <p class="skipnote">If a question is beyond you, go back and change it later — unanswered questions are marked wrong.</p>
+  </section>
+
+  <section class="screen" id="scResult">
+    <div class="verdict">
+      <div class="eyebrow" id="vEyebrow">Your result</div>
+      <div class="lvl" id="vLevel">B1</div>
+      <div class="lvlname" id="vName">Intermediate</div>
+      <p id="vDesc"></p>
+      <div class="tally" id="vTally"></div>
+    </div>
+
+    <h2>How you did at each level</h2>
+    <div id="bands"></div>
+
+    <h2>Where you would start with us</h2>
+    <div class="rec">
+      <div class="rl">Recommended course</div>
+      <div class="rn" id="recName"></div>
+      <p id="recWhy"></p>
+    </div>
+
+    <details>
+      <summary>Review all 40 answers</summary>
+      <div id="reviewList"></div>
+    </details>
+
+    <div class="cta">
+      <a class="btn" id="sendBtn" href="#">Send my result to the academy</a>
+      <button class="btn ghost" id="again">Take it again</button>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div>Intellect First Academy &middot; Kostanay, Kazakhstan — This test places you for a first lesson. Your teacher confirms the level in class.</div>
+</footer>
+
+<script>
+/* ===== EDIT THIS: where results are sent =====
+   WhatsApp number, digits only, country code first.
+   Or set useEmail to true and use your e-mail address. */
+var CONTACT = {
+  whatsapp: "77000000000",
+  useEmail: false,
+  email: "hello@ifacademy.kz"
+};
+
+var TIME_LIMIT = 15 * 60; /* seconds — change here if you want a different length */
+
+var QUESTIONS = [
+  /* ---------- A2 ---------- */
+  {lv:"A2", q:"Yesterday I ___ to the cinema.", o:["go","gone","went","was go"], a:2},
+  {lv:"A2", q:"This film is ___ than the last one.", o:["more interesting","interestinger","most interesting","the interesting"], a:0},
+  {lv:"A2", q:"There isn't ___ milk left in the fridge.", o:["many","a few","lot","much"], a:3},
+  {lv:"A2", q:"She isn't very good ___ cooking.", o:["in","on","at","for"], a:2},
+  {lv:"A2", q:"If it rains tomorrow, we ___ at home.", o:["stayed","will stay","would stay","are staying to"], a:1},
+  {lv:"A2", q:"He was tired, ___ he went to bed early.", o:["because","so","although","but for"], a:1},
+  {lv:"A2", q:"Look out of the window! It ___ .", o:["rains","is raining","rain","was rain"], a:1},
+  {lv:"A2", q:"We ___ visit my grandmother next weekend.", o:["are going to","go to","will going","are go to"], a:0},
+  {lv:"A2", q:"That bag isn't mine, it's ___ .", o:["her","she's","her's","hers"], a:3},
+  {lv:"A2", q:"How ___ does it take to get to the school?", o:["much","far","many","long"], a:3},
+
+  /* ---------- B1 ---------- */
+  {lv:"B1", q:"I have lived in this city ___ 2019.", o:["for","from","since","during"], a:2},
+  {lv:"B1", q:"The report ___ by the manager last week.", o:["wrote","was written","has written","is writing"], a:1},
+  {lv:"B1", q:"She said she ___ already finished the work.", o:["has","had","was","would"], a:1},
+  {lv:"B1", q:"You ___ have told me earlier — I could have helped.", o:["should","must","would","can"], a:0},
+  {lv:"B1", q:"It's the first time I ___ sushi.", o:["ate","eat","have eaten","was eating"], a:2},
+  {lv:"B1", q:"He's used to ___ up early.", o:["get","getting","got","gets"], a:1},
+  {lv:"B1", q:"The man ___ car was stolen called the police.", o:["who","which","that","whose"], a:3},
+  {lv:"B1", q:"I'm not sure ___ I should accept the offer.", o:["if to","whether","that","what"], a:1},
+  {lv:"B1", q:"She made me ___ the whole letter again.", o:["write","to write","writing","wrote"], a:0},
+  {lv:"B1", q:"By the time we arrived, the film ___ .", o:["started","was starting","has started","had started"], a:3},
+
+  /* ---------- B2 ---------- */
+  {lv:"B2", q:"I'd rather you ___ mention it to anyone.", o:["don't","didn't","wouldn't have","not"], a:1},
+  {lv:"B2", q:"The proposal was turned ___ by the board.", o:["off","over","down","up"], a:2},
+  {lv:"B2", q:"No sooner ___ he arrived than the meeting began.", o:["did","has","had","was"], a:2},
+  {lv:"B2", q:"The project is ___ schedule and over budget.", o:["under","behind","below","late of"], a:1},
+  {lv:"B2", q:"___ compelling the evidence was, the jury remained unconvinced.", o:["Although","However","Despite","Whereas"], a:1},
+  {lv:"B2", q:"Had I known about the delay, I ___ things differently.", o:["would plan","had planned","would have planned","will have planned"], a:2},
+  {lv:"B2", q:"She denied ___ anything about the missing files.", o:["to know","know","have known","knowing"], a:3},
+  {lv:"B2", q:"It's high time we ___ this problem seriously.", o:["take","took","have taken","are taking"], a:1},
+  {lv:"B2", q:"The manager insisted that the report ___ submitted by Friday.", o:["is","was","will be","be"], a:3},
+  {lv:"B2", q:"He comes ___ as arrogant, though he really isn't.", o:["across","along","round","out"], a:0},
+
+  /* ---------- C1 ---------- */
+  {lv:"C1", q:"His argument was ___ flawed and had to be withdrawn.", o:["fundamentally","heavily","strongly","largely"], a:0},
+  {lv:"C1", q:"I take everything he says with a ___ of salt.", o:["spoon","pinch","drop","touch"], a:1},
+  {lv:"C1", q:"___ the difficulties, the team delivered on time.", o:["Notwithstanding","Nevertheless","Whereas","Albeit"], a:0},
+  {lv:"C1", q:"Not until the final chapter ___ the twist revealed.", o:["was","it was","had","did"], a:0},
+  {lv:"C1", q:"The findings ___ serious doubt on earlier research.", o:["throw","place","lay","cast"], a:3},
+  {lv:"C1", q:"Her explanation only served to ___ the confusion.", o:["compound","compose","comprise","commend"], a:0},
+  {lv:"C1", q:"The minister stopped ___ of a full apology.", o:["short","brief","close","near"], a:0},
+  {lv:"C1", q:"Only after the audit ___ the discrepancies come to light.", o:["had","was","have","did"], a:3},
+  {lv:"C1", q:"The two accounts of the incident are utterly ___ .", o:["irreconcilable","unreconciled","disreconciled","inconcilable"], a:0},
+  {lv:"C1", q:"He is ___ to admit that he was wrong.", o:["loath","loathe","loathing","loathed"], a:0}
+];
+
+var LEVELS = {
+  A1:{name:"Below A2", desc:"The elementary section was still a struggle, which means the foundations need rebuilding before anything else will stick. That is a normal place to start and the fastest level to move out of."},
+  A2:{name:"Elementary", desc:"You manage simple conversations about routine things — family, work, shopping. Past and future tenses are the frontier, and regular speaking practice is what moves you fastest."},
+  B1:{name:"Intermediate", desc:"You handle most everyday situations and can explain your opinions, though complex tenses and natural phrasing still slow you down. This is where fluency starts to feel possible."},
+  B2:{name:"Upper-Intermediate", desc:"You use English confidently on unfamiliar topics and follow fast speech. What is left is precision — collocation, register, and the grammar that separates good from effortless."},
+  C1:{name:"Advanced", desc:"You use English flexibly and accurately, including idiom and nuance. Work now is about polish, subtlety, and exam-level accuracy rather than new rules."}
+};
+
+var COURSES = {
+  A1:{n:"General English — Foundation", w:"Small-group lessons that rebuild core grammar and the first thousand words you actually use, twice a week, with a native-speaker session included."},
+  A2:{n:"General English — Elementary", w:"Grammar plus a lot of talking. Pairs well with the Weekend Speaking Intensive if you want to move up a level faster."},
+  B1:{n:"General English — Intermediate", w:"The level where most students plateau, so lessons push output: discussion, writing, and correction. Add the Weekend Speaking Intensive if fluency is your goal."},
+  B2:{n:"IELTS Preparation", w:"You have the English; the exam is a separate skill. Task strategy, timed writing, and speaking under pressure — or Corporate Training if it is work you are preparing for."},
+  C1:{n:"Individual Lessons or IELTS Preparation", w:"At this level a group can hold you back. One-to-one lessons target your exact gaps, or IELTS prep if you need a band 7+ on paper."}
+};
+
+var ORDER = ["A2","B1","B2","C1"];
+var idx = 0;
+var answers = [];
+for (var z = 0; z < QUESTIONS.length; z++) answers.push(null);
+var studentName = "";
+var remaining = TIME_LIMIT;
+var ticker = null;
+var timedOut = false;
+
+function el(id){ return document.getElementById(id); }
+
+function show(id){
+  var s = document.querySelectorAll('.screen');
+  for (var i = 0; i < s.length; i++) s[i].className = 'screen';
+  el(id).className = 'screen on';
+  window.scrollTo(0, 0);
+}
+
+function pad(n){ return (n < 10 ? '0' : '') + n; }
+
+function paintClock(){
+  var m = Math.floor(remaining / 60), s = remaining % 60;
+  var c = el('clock');
+  c.textContent = pad(m) + ':' + pad(s);
+  c.className = 'clock' + (remaining <= 60 ? ' crit' : (remaining <= 180 ? ' warn' : ''));
+}
+
+function startClock(){
+  paintClock();
+  ticker = setInterval(function(){
+    remaining--;
+    if (remaining <= 0) {
+      remaining = 0;
+      paintClock();
+      clearInterval(ticker);
+      timedOut = true;
+      finish();
+      return;
+    }
+    paintClock();
+  }, 1000);
+}
+
+function render(){
+  var q = QUESTIONS[idx];
+  el('qCount').textContent = 'Question ' + (idx + 1) + ' of ' + QUESTIONS.length;
+  el('qText').innerHTML = q.q.replace('___', '<b>&nbsp;&nbsp;&nbsp;</b>');
+
+  var box = el('qOpts');
+  box.innerHTML = '';
+  for (var i = 0; i < q.o.length; i++) {
+    (function(i){
+      var b = document.createElement('button');
+      b.className = 'opt' + (answers[idx] === i ? ' picked' : '');
+      b.innerHTML = '<span class="key">' + 'ABCD'.charAt(i) + '</span><span>' + q.o[i] + '</span>';
+      b.onclick = function(){ answers[idx] = i; render(); };
+      box.appendChild(b);
+    })(i);
+  }
+
+  el('next').disabled = (answers[idx] === null);
+  el('next').textContent = (idx === QUESTIONS.length - 1) ? 'See my result' : 'Next';
+  el('back').style.visibility = (idx === 0) ? 'hidden' : 'visible';
+
+  el('rulerFill').style.width = (idx / QUESTIONS.length * 100) + '%';
+  var bands = document.querySelectorAll('.ruler-band');
+  for (var j = 0; j < bands.length; j++) {
+    bands[j].className = 'ruler-band' + (bands[j].getAttribute('data-b') === q.lv ? ' lit' : '');
+  }
+  el('capLeft').textContent = 'Elementary';
+  el('capRight').textContent = 'Advanced';
+}
+
+function finish(){
+  if (ticker) { clearInterval(ticker); ticker = null; }
+
+  var tally = {}, total = 0, answered = 0, i, l;
+  for (i = 0; i < ORDER.length; i++) tally[ORDER[i]] = {c:0, t:0};
+
+  for (i = 0; i < QUESTIONS.length; i++) {
+    tally[QUESTIONS[i].lv].t++;
+    if (answers[i] !== null) answered++;
+    if (answers[i] === QUESTIONS[i].a) { tally[QUESTIONS[i].lv].c++; total++; }
+  }
+
+  var level = 'A1';
+  for (i = 0; i < ORDER.length; i++) {
+    l = ORDER[i];
+    if (tally[l].c / tally[l].t >= 0.6) level = l; else break;
+  }
+
+  var info = LEVELS[level];
+  el('vEyebrow').textContent = studentName ? ('Result for ' + studentName) : 'Your result';
+  el('vLevel').textContent = level;
+  el('vName').textContent = info.name;
+  el('vDesc').textContent = info.desc;
+
+  var used = TIME_LIMIT - remaining;
+  var tallyText = total + ' of ' + QUESTIONS.length + ' correct · ' +
+    Math.floor(used / 60) + ' min ' + pad(used % 60) + ' sec used';
+  if (timedOut) tallyText += ' · time ran out with ' + (QUESTIONS.length - answered) + ' unanswered';
+  el('vTally').textContent = tallyText;
+
+  var bb = el('bands');
+  bb.innerHTML = '';
+  for (i = 0; i < ORDER.length; i++) {
+    l = ORDER[i];
+    var row = document.createElement('div');
+    row.className = 'band';
+    row.innerHTML = '<span class="bl">' + l + '</span><span class="bbar"><i style="width:' +
+      (tally[l].c / tally[l].t * 100) + '%"></i></span><span class="bn">' +
+      tally[l].c + '/' + tally[l].t + '</span>';
+    bb.appendChild(row);
+  }
+
+  el('recName').textContent = COURSES[level].n;
+  el('recWhy').textContent = COURSES[level].w;
+
+  var rl = el('reviewList');
+  rl.innerHTML = '';
+  for (i = 0; i < QUESTIONS.length; i++) {
+    var q = QUESTIONS[i];
+    var ok = (answers[i] === q.a);
+    var mine = (answers[i] === null) ? 'not answered' : q.o[answers[i]];
+    var d = document.createElement('div');
+    d.className = 'rv';
+    d.innerHTML = '<div class="rvq">' + (i + 1) + '. [' + q.lv + '] ' + q.q.replace('___', '______') + '</div>' +
+      '<div class="rva">' + (ok
+        ? '<span class="ok">Correct</span> — ' + q.o[q.a]
+        : '<span class="no">You chose</span> ' + mine + ' &nbsp;·&nbsp; <span class="ok">Correct</span> ' + q.o[q.a]) +
+      '</div>';
+    rl.appendChild(d);
+  }
+
+  var pos = (level === 'A1') ? 0 : (ORDER.indexOf(level) + 1) / ORDER.length * 100;
+  el('rulerFill').style.width = pos + '%';
+  var bands = document.querySelectorAll('.ruler-band');
+  for (i = 0; i < bands.length; i++) {
+    bands[i].className = 'ruler-band' + (bands[i].getAttribute('data-b') === level ? ' lit' : '');
+  }
+  el('capLeft').textContent = 'Your level';
+  el('capRight').textContent = level + ' · ' + info.name;
+
+  var parts = [];
+  for (i = 0; i < ORDER.length; i++) parts.push(ORDER[i] + ' ' + tally[ORDER[i]].c + '/' + tally[ORDER[i]].t);
+  var msg = encodeURIComponent(
+    'English level test A2-C1 — Intellect First Academy\n\n' +
+    'Name: ' + (studentName || 'Not given') + '\n' +
+    'Level: ' + level + ' (' + info.name + ')\n' +
+    'Score: ' + total + '/' + QUESTIONS.length + '\n' +
+    'Breakdown: ' + parts.join(', ') + '\n' +
+    'Time used: ' + Math.floor(used / 60) + ' min ' + pad(used % 60) + ' sec\n\n' +
+    "I'd like to book a trial lesson."
+  );
+  el('sendBtn').href = CONTACT.useEmail
+    ? ('mailto:' + CONTACT.email + '?subject=Level%20test%20result%20-%20' + level + '&body=' + msg)
+    : ('https://wa.me/' + CONTACT.whatsapp + '?text=' + msg);
+
+  show('scResult');
+}
+
+el('begin').onclick = function(){
+  studentName = el('nm').value.replace(/^\s+|\s+$/g, '');
+  el('ruler').style.display = 'block';
+  show('scQ');
+  render();
+  startClock();
+};
+
+el('next').onclick = function(){
+  if (idx < QUESTIONS.length - 1) { idx++; render(); } else { finish(); }
+};
+
+el('back').onclick = function(){ if (idx > 0) { idx--; render(); } };
+
+el('again').onclick = function(){
+  idx = 0;
+  for (var i = 0; i < answers.length; i++) answers[i] = null;
+  remaining = TIME_LIMIT;
+  timedOut = false;
+  el('ruler').style.display = 'none';
+  show('scStart');
+};
+
+document.onkeydown = function(e){
+  if (el('scQ').className.indexOf('on') === -1) return;
+  var k = (e.key || '').toUpperCase();
+  var p = 'ABCD'.indexOf(k);
+  if (p > -1 && p < QUESTIONS[idx].o.length) { answers[idx] = p; render(); }
+  if (e.key === 'Enter' && !el('next').disabled) el('next').onclick();
+};
+</script>
 </body>
 </html>
